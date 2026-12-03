@@ -32,6 +32,9 @@ const recipes = [
   { name: "된장찌개",         ingredients: ["된장", "두부", "애호박"] },
   { name: "계란국",           ingredients: ["계란", "파"] },
   { name: "어묵탕",           ingredients: ["어묵", "무"] },
+  { name: "부대찌개",         ingredients: ["햄", "김치", "라면"] },
+  { name: "콩나물국",         ingredients: ["콩나물", "파"] },
+  { name: "순두부찌개",       ingredients: ["순두부", "계란"] },
 
   // ---------------- 반찬·안주 ----------------
 
