@@ -65,3 +65,72 @@ button { font: inherit; color: inherit; }
   flex-direction: column;
   gap: 16px;
 }
+
+/* =====================================================
+   ③ 패널 · 입력칸 · 버튼 · 재료 태그
+   ===================================================== */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.panel h2 { margin: 0 0 14px; font-size: 18px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.title-row h2 { margin: 0; }
+
+.input-row { display: flex; gap: 8px; }
+#ingredient-input {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: var(--bg);
+}
+#ingredient-input:focus { border-color: var(--green); background: #fff; }
+
+.btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 22px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn:hover { background: #174a35; }
+.btn-big { width: 100%; font-size: 17px; }
+.btn-text { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; }
+.btn-text:hover { color: var(--red); }
+
+.hint { margin: 8px 0 14px; font-size: 13px; color: var(--muted); }
+
+.quick-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick-btn {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.quick-btn:hover { border-color: var(--green); }
+.quick-btn.added { background: var(--green); border-color: var(--green); color: #fff; }
+
+.tag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  background: var(--yolk-soft);
+  border: 1px solid #efd893;
+  border-radius: 999px;
+  padding: 5px 6px 5px 14px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.tag button { background: none; border: none; cursor: pointer; color: #8a6100; padding: 0 6px; }
+.empty { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+.filter { font-size: 14px; color: var(--muted); cursor: pointer; }
