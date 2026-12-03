@@ -70,3 +70,34 @@ function renderIngredients() {
     return `<button class="quick-btn ${added}" data-name="${name}">${added ? "✓" : "+"} ${name}</button>`;
   }).join("");
 }
+
+
+// =====================================================
+// 5. 이벤트 연결
+// =====================================================
+addBtn.addEventListener("click", addFromInput);
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") addFromInput();
+});
+
+quickList.addEventListener("click", (e) => {
+  const btn = e.target.closest(".quick-btn");
+  if (!btn) return;
+  const name = btn.dataset.name;
+  if (myIngredients.includes(name)) removeIngredient(name);
+  else { addIngredient(name); renderIngredients(); }
+});
+
+resetBtn.addEventListener("click", () => {
+  myIngredients = [];
+  renderIngredients();
+  resultList.innerHTML = "";
+  resultMsg.textContent = "";
+});
+
+
+// =====================================================
+// 6. 처음 화면 그리기
+// =====================================================
+totalCount.textContent = recipes.length;
+renderIngredients();
