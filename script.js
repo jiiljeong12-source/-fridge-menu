@@ -73,6 +73,23 @@ function renderIngredients() {
 
 
 // =====================================================
+// 3. 추천 로직: 내 재료와 메뉴 재료를 비교
+// =====================================================
+function recommend(have) {
+  const results = recipes.map((recipe) => {
+    const owned   = recipe.ingredients.filter((item) => have.includes(item));
+    const missing = recipe.ingredients.filter((item) => !have.includes(item));
+    const rate    = Math.round((owned.length / recipe.ingredients.length) * 100);
+    return { name: recipe.name, rate, missing };
+  });
+
+  return results
+    .filter((r) => r.rate > 0) // 하나도 안 겹치는 메뉴는 제외
+    .sort((a, b) => b.rate - a.rate || a.missing.length - b.missing.length);
+}
+
+
+// =====================================================
 // 5. 이벤트 연결
 // =====================================================
 addBtn.addEventListener("click", addFromInput);
