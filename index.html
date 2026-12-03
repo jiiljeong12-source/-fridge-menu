@@ -37,8 +37,31 @@
       <div id="quick-list" class="quick-list"></div>
     </section>
 
-    <!-- 4·5번 영역은 다음 Issue에서 작성 -->
+    <!-- 4. 내 냉장고 -->
+    <section class="panel">
+      <div class="title-row">
+        <h2>2. 내 냉장고</h2>
+        <button id="reset-btn" class="btn-text">전체 비우기</button>
+      </div>
+      <ul id="ingredient-list" class="tag-list"></ul>
+    </section>
+
+    <!-- 5. 추천 결과 -->
+    <section class="panel">
+      <div class="title-row">
+        <h2>3. 추천 메뉴</h2>
+        <label class="filter"><input id="only-ready" type="checkbox"> 바로 만들 수 있는 것만</label>
+      </div>
+      <button id="recommend-btn" class="btn btn-big">메뉴 추천받기</button>
+      <p id="result-msg" class="empty"></p>
+      <div id="result-list" class="grid"></div>
+    </section>
   </main>
 
+  <footer class="footer">오픈소스개발과 활용 · 팀 프로젝트</footer>
+
+  <!-- 데이터 먼저, 그다음 기능 -->
+  <script src="recipes.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
