@@ -41,6 +41,10 @@ const recipes = [
   { name: "계란찜",           ingredients: ["계란"] },
   { name: "두부부침",         ingredients: ["두부", "계란"] },
   { name: "감자볶음",         ingredients: ["감자", "양파"] },
+  { name: "소시지 야채볶음",  ingredients: ["소시지", "양파", "케첩"] },
+  { name: "스팸구이",         ingredients: ["스팸"] },
+  { name: "어묵볶음",         ingredients: ["어묵", "양파"] },
+  { name: "김치전",           ingredients: ["김치", "부침가루"] },
 
   // ---------------- 간단식·분식 ----------------
 ];
