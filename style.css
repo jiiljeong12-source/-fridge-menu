@@ -166,3 +166,16 @@ button { font: inherit; color: inherit; }
 
 .missing { margin: 8px 0 0; font-size: 14px; color: var(--red); }
 .ok      { margin: 8px 0 0; font-size: 14px; color: var(--green); font-weight: 700; }
+
+/* =====================================================
+   ⑤ 푸터 · 휴대폰 화면
+   ===================================================== */
+.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 20px 40px; }
+
+@media (max-width: 600px) {
+  .hero-inner { padding: 30px 20px 26px; }
+  .panel { padding: 18px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .menu-card { padding: 13px; }
+  .menu-card h3 { font-size: 15px; }
+}
