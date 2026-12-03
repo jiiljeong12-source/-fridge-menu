@@ -1,0 +1,67 @@
+/* =====================================================
+   ① 색 · 글꼴 · 기본 (여기 값만 바꾸면 전체 테마가 바뀜)
+   ===================================================== */
+:root {
+  --bg: #f4f5f2;          /* 바탕 */
+  --surface: #ffffff;     /* 카드 */
+  --ink: #17201b;         /* 글자 */
+  --muted: #6b746e;       /* 보조 글자 */
+  --line: #e3e6e1;        /* 테두리 */
+  --green: #1f5f45;       /* 메인 색 (허브 그린) */
+  --green-soft: #e4efe8;
+  --yolk: #f2b632;        /* 포인트 색 (노른자) */
+  --yolk-soft: #fdf3d9;
+  --red: #c0473a;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+
+button { font: inherit; color: inherit; }
+
+/* =====================================================
+   ② 상단 바 · 소개 · 레이아웃
+   ===================================================== */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { max-width: 880px; margin: 0 auto; padding: 14px 20px; }
+.logo {
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--green);
+  text-decoration: none;
+}
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--yolk);
+  margin-right: 8px;
+  vertical-align: 2px;
+}
+
+.hero { background: var(--green); color: #fff; }
+.hero-inner { max-width: 880px; margin: 0 auto; padding: 40px 20px 36px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; letter-spacing: -1px; }
+.hero p { margin: 0; color: #d3e4da; }
+.hero strong { color: var(--yolk); }
+
+.container {
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
