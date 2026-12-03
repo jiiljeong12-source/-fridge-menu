@@ -134,3 +134,35 @@ button { font: inherit; color: inherit; }
 .tag button { background: none; border: none; cursor: pointer; color: #8a6100; padding: 0 6px; }
 .empty { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
 .filter { font-size: 14px; color: var(--muted); cursor: pointer; }
+
+/* =====================================================
+   ④ 추천 결과 카드
+   ===================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.menu-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  background: #fcfcfa;
+}
+.menu-card.ready { border: 2px solid var(--green); background: #fff; }
+.menu-card h3 { margin: 0; font-size: 17px; }
+
+.rate-bar {
+  height: 8px;
+  background: #eceee9;
+  border-radius: 999px;
+  margin: 12px 0 6px;
+  overflow: hidden;
+}
+.rate-fill { height: 100%; background: var(--yolk); border-radius: 999px; }
+.menu-card.ready .rate-fill { background: var(--green); }
+.rate-text { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+.missing { margin: 8px 0 0; font-size: 14px; color: var(--red); }
+.ok      { margin: 8px 0 0; font-size: 14px; color: var(--green); font-weight: 700; }
