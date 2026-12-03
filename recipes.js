@@ -22,6 +22,10 @@ const recipes = [
   { name: "짜파게티",         ingredients: ["짜장라면"] },
   { name: "짜파구리",         ingredients: ["짜장라면", "얼큰라면"] },
   { name: "비빔면",           ingredients: ["비빔라면"] },
+  { name: "간장 국수",        ingredients: ["소면"] },
+  { name: "비빔국수",         ingredients: ["소면", "고추장"] },
+  { name: "크림 파스타",      ingredients: ["파스타면", "우유", "베이컨"] },
+  { name: "알리오올리오",     ingredients: ["파스타면", "마늘"] },
 
   // ---------------- 국·찌개 ----------------
 
