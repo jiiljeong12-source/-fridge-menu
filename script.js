@@ -21,3 +21,52 @@ const recommendBtn = document.getElementById("recommend-btn");
 const onlyReady    = document.getElementById("only-ready");
 const resultMsg    = document.getElementById("result-msg");
 const resultList   = document.getElementById("result-list");
+
+
+// =====================================================
+// 2. 재료 추가 · 삭제
+// =====================================================
+function addIngredient(name) {
+  const clean = name.trim();                 // 앞뒤 공백 제거
+  if (clean === "") return;                  // 빈칸이면 무시
+  if (myIngredients.includes(clean)) return; // 중복이면 무시
+  myIngredients.push(clean);
+}
+
+function addFromInput() {
+  input.value.split(",").forEach(addIngredient); // "계란, 김치"처럼 여러 개 입력
+  input.value = "";
+  input.focus();
+  renderIngredients();
+}
+
+function removeIngredient(name) {
+  myIngredients = myIngredients.filter((item) => item !== name);
+  renderIngredients();
+}
+
+// 내 재료 태그 + 빠른 추가 버튼을 화면에 다시 그리기
+function renderIngredients() {
+  ingredientUl.innerHTML = "";
+  if (myIngredients.length === 0) {
+    ingredientUl.innerHTML = `<li class="empty">아직 넣은 재료가 없어요.</li>`;
+  }
+  myIngredients.forEach((name) => {
+    const li = document.createElement("li");
+    li.className = "tag";
+    li.textContent = name; // 사용자가 입력한 글자는 textContent로 안전하게
+
+    const del = document.createElement("button");
+    del.textContent = "✕";
+    del.setAttribute("aria-label", name + " 빼기");
+    del.addEventListener("click", () => removeIngredient(name));
+
+    li.appendChild(del);
+    ingredientUl.appendChild(li);
+  });
+
+  quickList.innerHTML = quickIngredients.map((name) => {
+    const added = myIngredients.includes(name) ? "added" : "";
+    return `<button class="quick-btn ${added}" data-name="${name}">${added ? "✓" : "+"} ${name}</button>`;
+  }).join("");
+}
