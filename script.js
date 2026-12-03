@@ -147,6 +147,9 @@ resetBtn.addEventListener("click", () => {
   resultMsg.textContent = "";
 });
 
+recommendBtn.addEventListener("click", showResults);
+onlyReady.addEventListener("change", showResults);
+
 
 // =====================================================
 // 6. 처음 화면 그리기
