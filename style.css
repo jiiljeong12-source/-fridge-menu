@@ -25,3 +25,43 @@ body {
 }
 
 button { font: inherit; color: inherit; }
+
+/* =====================================================
+   ② 상단 바 · 소개 · 레이아웃
+   ===================================================== */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { max-width: 880px; margin: 0 auto; padding: 14px 20px; }
+.logo {
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--green);
+  text-decoration: none;
+}
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--yolk);
+  margin-right: 8px;
+  vertical-align: 2px;
+}
+
+.hero { background: var(--green); color: #fff; }
+.hero-inner { max-width: 880px; margin: 0 auto; padding: 40px 20px 36px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; letter-spacing: -1px; }
+.hero p { margin: 0; color: #d3e4da; }
+.hero strong { color: var(--yolk); }
+
+.container {
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
