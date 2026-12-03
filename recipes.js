@@ -11,6 +11,10 @@ const recipes = [
   { name: "스팸마요덮밥",     ingredients: ["밥", "스팸", "마요네즈"] },
   { name: "오므라이스",       ingredients: ["밥", "계란", "양파", "케첩"] },
   { name: "카레라이스",       ingredients: ["밥", "카레가루", "감자", "양파"] },
+  { name: "간장계란볶음밥",   ingredients: ["밥", "계란", "파"] },
+  { name: "김치참치덮밥",     ingredients: ["밥", "김치", "참치"] },
+  { name: "주먹밥",           ingredients: ["밥", "김", "참치"] },
+  { name: "비빔밥",           ingredients: ["밥", "고추장", "계란"] },
 
   // ---------------- 면류 ----------------
 
