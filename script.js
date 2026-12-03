@@ -90,6 +90,41 @@ function recommend(have) {
 
 
 // =====================================================
+// 4. 추천 결과 화면에 그리기
+// =====================================================
+function showResults() {
+  resultList.innerHTML = "";
+
+  if (myIngredients.length === 0) {
+    resultMsg.textContent = "재료를 먼저 하나 이상 넣어 주세요.";
+    return;
+  }
+
+  let results = recommend(myIngredients);
+  if (onlyReady.checked) results = results.filter((r) => r.rate === 100);
+
+  if (results.length === 0) {
+    resultMsg.textContent = onlyReady.checked
+      ? "지금 재료로 바로 만들 수 있는 메뉴가 없어요. 체크를 풀고 다시 볼까요?"
+      : "추천할 메뉴가 없어요. 다른 재료를 넣어 보세요.";
+    return;
+  }
+
+  resultMsg.textContent = `총 ${results.length}개의 메뉴를 찾았어요.`;
+
+  resultList.innerHTML = results.map((r) => `
+    <article class="menu-card ${r.rate === 100 ? "ready" : ""}">
+      <h3>${r.name}</h3>
+      <div class="rate-bar"><div class="rate-fill" style="width:${r.rate}%"></div></div>
+      <span class="rate-text">재료 일치 ${r.rate}%</span>
+      ${r.missing.length === 0
+        ? `<p class="ok">바로 만들 수 있어요!</p>`
+        : `<p class="missing">부족: ${r.missing.join(", ")}</p>`}
+    </article>`).join("");
+}
+
+
+// =====================================================
 // 5. 이벤트 연결
 // =====================================================
 addBtn.addEventListener("click", addFromInput);
@@ -111,6 +146,9 @@ resetBtn.addEventListener("click", () => {
   resultList.innerHTML = "";
   resultMsg.textContent = "";
 });
+
+recommendBtn.addEventListener("click", showResults);
+onlyReady.addEventListener("change", showResults);
 
 
 // =====================================================
