@@ -47,4 +47,10 @@ const recipes = [
   { name: "김치전",           ingredients: ["김치", "부침가루"] },
 
   // ---------------- 간단식·분식 ----------------
+  { name: "토스트",           ingredients: ["식빵", "계란", "치즈"] },
+  { name: "프렌치토스트",     ingredients: ["식빵", "계란", "우유"] },
+  { name: "떡볶이",           ingredients: ["떡", "고추장", "어묵"] },
+  { name: "라볶이",           ingredients: ["라면", "떡", "고추장"] },
+  { name: "치즈 감자전",      ingredients: ["감자", "치즈"] },
+  { name: "참치 샌드위치",    ingredients: ["식빵", "참치", "마요네즈"] },
 ];
