@@ -1,4 +1,4 @@
-// =====================================================
+ // =====================================================
 // 0. 기본 설정
 // =====================================================
 const categories = [
@@ -36,13 +36,20 @@ const quickIngredients = ["밥", "계란", "김치", "파", "양파", "두부", 
                           "감자", "떡", "어묵", "식빵", "고추장", "마요네즈", "소면", "파스타면",
                           "닭가슴살", "돼지고기", "과일"];
 
+let currentMode = "browse";   // "browse"(둘러보기) 또는 "fridge"(냉장고)
+let currentCategory = "all";
 let myIngredients = [];
 
 
 // =====================================================
 // 1. HTML 요소 가져오기
 // =====================================================
+const modeBtns      = document.querySelectorAll(".mode-btn");
+const browseSection = document.getElementById("browse-section");
+const fridgeSection = document.getElementById("fridge-section");
 const menuCount     = document.getElementById("menu-count");
+const categoryTabs  = document.getElementById("category-tabs");
+const menuGrid      = document.getElementById("menu-grid");
 
 const input         = document.getElementById("ingredient-input");
 const addBtn        = document.getElementById("add-btn");
@@ -90,7 +97,40 @@ function menuCardHTML(recipe, extra = "") {
 
 
 // =====================================================
-// 3. 냉장고 재료로 찾기
+// 3. 화면 모드 전환 (둘러보기 ↔ 냉장고)
+// =====================================================
+function setMode(mode) {
+  currentMode = mode;
+  browseSection.hidden = mode !== "browse";
+  fridgeSection.hidden = mode !== "fridge";
+  modeBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.mode === mode));
+  if (mode === "fridge") input.focus();
+}
+
+
+// =====================================================
+// 4. 메뉴 둘러보기 (카테고리 탭 → 메뉴 카드)
+// =====================================================
+function renderTabs() {
+  categoryTabs.innerHTML = categories.map((cat) => {
+    const count = cat.key === "all"
+      ? recipes.length
+      : recipes.filter((r) => r.category === cat.key).length;
+    const active = cat.key === currentCategory ? "active" : "";
+    return `<button class="tab ${active}" data-key="${cat.key}">${cat.emoji} ${cat.label}<span>${count}</span></button>`;
+  }).join("");
+}
+
+function renderMenuGrid() {
+  const list = currentCategory === "all"
+    ? recipes
+    : recipes.filter((r) => r.category === currentCategory);
+  menuGrid.innerHTML = list.map((r) => menuCardHTML(r)).join("");
+}
+
+
+// =====================================================
+// 5. 냉장고 재료로 찾기
 // =====================================================
 function normalize(name) {
   const clean = name.trim().replace(/\s+/g, ""); // 공백 제거
@@ -236,11 +276,11 @@ function updateFridge() {
 
 
 // =====================================================
-// 4. 레시피 팝업
-//    재료를 넣었으면 내 재료에 맞춘 버전으로 보여줌
+// 6. 레시피 팝업
+//    냉장고 모드일 때는 내 재료에 맞춘 버전으로 보여줌
 // =====================================================
 function openRecipe(recipe) {
-  const useFridge = myIngredients.length > 0;
+  const useFridge = currentMode === "fridge" && myIngredients.length > 0;
   const cat = getCategory(recipe.category);
 
   // 재료 칩
@@ -306,10 +346,20 @@ function closeRecipe() {
 
 
 // =====================================================
-// 5. 이벤트 연결
+// 7. 이벤트 연결
 // =====================================================
-// 카드 클릭(또는 Enter) → 레시피 열기
-[fridgeResults].forEach((area) => {
+modeBtns.forEach((btn) => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+
+categoryTabs.addEventListener("click", (e) => {
+  const tab = e.target.closest(".tab");
+  if (!tab) return;
+  currentCategory = tab.dataset.key;
+  renderTabs();
+  renderMenuGrid();
+});
+
+// 카드 클릭(또는 Enter) → 레시피 열기 (둘러보기·냉장고 결과 둘 다)
+[menuGrid, fridgeResults].forEach((area) => {
   area.addEventListener("click", (e) => {
     const card = e.target.closest(".menu-card");
     if (card) openRecipe(findRecipe(card.dataset.name));
@@ -344,7 +394,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeRecip
 
 
 // =====================================================
-// 6. 처음 화면 그리기
+// 8. 처음 화면 그리기
 // =====================================================
 menuCount.textContent = recipes.length;
+renderTabs();
+renderMenuGrid();
 updateFridge();
