@@ -1,5 +1,5 @@
 /* =====================================================
-   ① 색 · 글꼴 · 기본 (여기 값만 바꾸면 전체 테마가 바뀜)
+   색 · 글꼴 (여기 값만 바꾸면 전체 테마가 바뀜)
    ===================================================== */
 :root {
   --bg: #f4f5f2;          /* 바탕 */
@@ -12,6 +12,7 @@
   --yolk: #f2b632;        /* 포인트 색 (노른자) */
   --yolk-soft: #fdf3d9;
   --red: #c0473a;
+  --red-soft: #f9e7e4;
   --radius: 16px;
 }
 
@@ -26,19 +27,31 @@ body {
 
 button { font: inherit; color: inherit; }
 
-/* =====================================================
-   ② 상단 바 · 소개 · 레이아웃
-   ===================================================== */
+/* ===== 상단 바 ===== */
 .topbar {
-  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.topbar-inner { max-width: 880px; margin: 0 auto; padding: 14px 20px; }
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 .logo {
   font-weight: 700;
   font-size: 19px;
   color: var(--green);
   text-decoration: none;
+  letter-spacing: -0.3px;
 }
 .logo::before {
   content: "";
@@ -51,33 +64,193 @@ button { font: inherit; color: inherit; }
   vertical-align: 2px;
 }
 
+.mode-switch {
+  display: flex;
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 4px;
+}
+.mode-btn {
+  border: none;
+  background: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+.mode-btn.active { background: var(--surface); color: var(--green); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+
+/* ===== 소개 ===== */
 .hero { background: var(--green); color: #fff; }
-.hero-inner { max-width: 880px; margin: 0 auto; padding: 40px 20px 36px; }
-.hero h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; letter-spacing: -1px; }
-.hero p { margin: 0; color: #d3e4da; }
+.hero-inner { max-width: 1080px; margin: 0 auto; padding: 44px 20px 40px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; letter-spacing: -1px; }
+.hero p { margin: 0; max-width: 560px; color: #d3e4da; }
 .hero strong { color: var(--yolk); }
 
-.container {
-  max-width: 880px;
-  margin: 24px auto;
-  padding: 0 20px;
+/* ===== 레이아웃 ===== */
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
+
+/* ===== 카테고리 탭 ===== */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.tab {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.tab span { color: var(--muted); font-size: 13px; margin-left: 4px; }
+.tab:hover { border-color: var(--green); }
+.tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tab.active span { color: #b9c4bd; }
+
+/* ===== 메뉴 카드 ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.menu-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 6px;
+}
+.menu-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(23, 32, 27, 0.08); border-color: #cdd5cf; }
+.menu-card:focus-visible { outline: 3px solid var(--yolk); outline-offset: 2px; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-emoji {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--green-soft);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.card-meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.menu-card h3 { margin: 6px 0 0; font-size: 18px; letter-spacing: -0.3px; }
+.card-ing { margin: 0; font-size: 14px; color: var(--muted); }
+.card-ing em { font-style: normal; color: var(--green); }
+
+/* ===== 레시피 팝업 ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 32, 27, 0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+.modal.open { display: flex; }
+.modal-box {
+  position: relative;
+  background: var(--surface);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+}
+.modal-head { background: var(--green); color: #fff; padding: 26px 24px 22px; }
+.modal-head .cat { font-size: 13px; color: #cfe1d6; }
+.modal-head h2 { margin: 4px 0 6px; font-size: 26px; letter-spacing: -0.5px; }
+.modal-head .meta { font-size: 14px; color: #e1ece5; }
+.modal-content { padding: 20px 24px 26px; }
+.modal-content h3 { font-size: 15px; margin: 18px 0 8px; }
+.modal-content h3:first-child { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.chip.req  { background: var(--ink); color: #fff; }
+.chip.opt  { border: 1px solid var(--line); color: var(--muted); }
+.seasoning { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 14px 40px;
+  font-size: 15px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
 }
 
-/* =====================================================
-   ③ 패널 · 입력칸 · 버튼 · 재료 태그
-   ===================================================== */
+/* ===== 푸터 ===== */
+.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 20px 40px; }
+
+/* ===== 휴대폰 화면 ===== */
+@media (max-width: 600px) {
+  .topbar-inner { justify-content: center; }
+  .mode-btn { padding: 8px 12px; font-size: 13px; }
+  .hero-inner { padding: 32px 20px 28px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .menu-card { padding: 14px; }
+  .menu-card h3 { font-size: 16px; }
+  .card-ing { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-card { transition: none; }
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 3px 10px;
+}
+.badge.ok   { background: var(--green-soft); color: var(--green); }
+.badge.need { background: var(--yolk-soft); color: #8a6100; }
+
+/* ===== 냉장고 입력 패널 ===== */
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 22px;
+  margin-bottom: 24px;
 }
-.panel h2 { margin: 0 0 14px; font-size: 18px; }
-.title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-.title-row h2 { margin: 0; }
+.panel h2 { margin: 0 0 14px; font-size: 20px; }
 
 .input-row { display: flex; gap: 8px; }
 #ingredient-input {
@@ -102,7 +275,6 @@ button { font: inherit; color: inherit; }
   min-height: 44px;
 }
 .btn:hover { background: #174a35; }
-.btn-big { width: 100%; font-size: 17px; }
 .btn-text { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; }
 .btn-text:hover { color: var(--red); }
 
@@ -120,6 +292,9 @@ button { font: inherit; color: inherit; }
 .quick-btn:hover { border-color: var(--green); }
 .quick-btn.added { background: var(--green); border-color: var(--green); color: #fff; }
 
+.my-row { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 8px; }
+.label { font-size: 13px; font-weight: 700; color: var(--muted); }
+
 .tag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tag {
   background: var(--yolk-soft);
@@ -132,50 +307,46 @@ button { font: inherit; color: inherit; }
   gap: 2px;
 }
 .tag button { background: none; border: none; cursor: pointer; color: #8a6100; padding: 0 6px; }
-.empty { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
-.filter { font-size: 14px; color: var(--muted); cursor: pointer; }
+.empty { color: var(--muted); font-size: 14px; margin: 0; }
 
-/* =====================================================
-   ④ 추천 결과 카드
-   ===================================================== */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-  margin-top: 14px;
+/* ===== 냉장고 결과 ===== */
+.result-block { margin-bottom: 28px; }
+.result-block h2 { font-size: 20px; margin: 0 0 4px; }
+.result-block > p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.notice {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
 }
-.menu-card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-  background: #fcfcfa;
+
+/* ===== 냉장고 모드 레시피 표시 (v0.7) ===== */
+.version-note {
+  background: var(--yolk-soft);
+  color: #7a5600;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin: 0 0 6px;
 }
-.menu-card.ready { border: 2px solid var(--green); background: #fff; }
-.menu-card h3 { margin: 0; font-size: 17px; }
 
-.rate-bar {
-  height: 8px;
-  background: #eceee9;
-  border-radius: 999px;
-  margin: 12px 0 6px;
-  overflow: hidden;
+.chip.have { background: var(--green-soft); color: var(--green); }
+.chip.need { background: var(--red-soft); color: var(--red); }
+.chip.skip { border: 1px dashed var(--line); color: #a3aaa5; }
+
+.steps li.skip { color: #a3aaa5; text-decoration: line-through; }
+.step-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 1px 7px;
+  margin-right: 6px;
+  background: var(--yolk-soft);
+  color: #8a6100;
+  text-decoration: none;
 }
-.rate-fill { height: 100%; background: var(--yolk); border-radius: 999px; }
-.menu-card.ready .rate-fill { background: var(--green); }
-.rate-text { font-size: 13px; font-weight: 700; color: var(--muted); }
-
-.missing { margin: 8px 0 0; font-size: 14px; color: var(--red); }
-.ok      { margin: 8px 0 0; font-size: 14px; color: var(--green); font-weight: 700; }
-
-/* =====================================================
-   ⑤ 푸터 · 휴대폰 화면
-   ===================================================== */
-.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 20px 40px; }
-
-@media (max-width: 600px) {
-  .hero-inner { padding: 30px 20px 26px; }
-  .panel { padding: 18px; }
-  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .menu-card { padding: 13px; }
-  .menu-card h3 { font-size: 15px; }
-}
+.step-tag.alt { background: var(--green-soft); color: var(--green); }
+.alt-line { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }

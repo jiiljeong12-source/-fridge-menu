@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>냉장고 털기 - 남은 재료 메뉴 추천</title>
+  <title>냉장고 털기 - 자취생 레시피</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,45 +20,36 @@
   <!-- 2. 소개 -->
   <section class="hero">
     <div class="hero-inner">
-      <h1>냉장고에 뭐가 남았나요?</h1>
-      <p>남은 재료를 넣으면 지금 만들 수 있는 자취 메뉴를 찾아 드려요. 등록된 메뉴 <strong id="total-count">0</strong>개</p>
+      <h1>오늘 뭐 해 먹지?</h1>
+      <p>자취방에서 30분 안에 만드는 메뉴 <strong id="menu-count">0</strong>개. 냉장고에 남은 재료를 넣으면 바로 만들 수 있는 메뉴를 찾아 드려요.</p>
     </div>
   </section>
 
   <main class="container">
-    <!-- 3. 재료 입력 -->
-    <section class="panel">
-      <h2>1. 남은 재료 입력</h2>
-      <div class="input-row">
-        <input id="ingredient-input" type="text" placeholder="예: 계란, 김치, 밥">
-        <button id="add-btn" class="btn">추가</button>
-      </div>
-      <p class="hint">쉼표(,)로 여러 개를 한 번에 넣을 수 있어요.</p>
-      <div id="quick-list" class="quick-list"></div>
-    </section>
+    <!-- 3. 냉장고 재료로 찾기 -->
+    <section id="fridge-section">
+      <div class="panel">
+        <h2>냉장고에 뭐가 남았나요?</h2>
+        <div class="input-row">
+          <input id="ingredient-input" type="text" placeholder="예: 계란, 김치, 밥">
+          <button id="add-btn" class="btn">추가</button>
+        </div>
+        <p class="hint">쉼표(,)로 여러 개를 한 번에 넣을 수 있어요. 기본 양념(간장·소금·설탕·식용유)은 있다고 보고 계산해요.</p>
 
-    <!-- 4. 내 냉장고 -->
-    <section class="panel">
-      <div class="title-row">
-        <h2>2. 내 냉장고</h2>
-        <button id="reset-btn" class="btn-text">전체 비우기</button>
-      </div>
-      <ul id="ingredient-list" class="tag-list"></ul>
-    </section>
+        <div id="quick-list" class="quick-list"></div>
 
-    <!-- 5. 추천 결과 -->
-    <section class="panel">
-      <div class="title-row">
-        <h2>3. 추천 메뉴</h2>
-        <label class="filter"><input id="only-ready" type="checkbox"> 바로 만들 수 있는 것만</label>
+        <div class="my-row">
+          <span class="label">내 재료</span>
+          <button id="reset-btn" class="btn-text">전체 비우기</button>
+        </div>
+        <ul id="ingredient-list" class="tag-list"></ul>
       </div>
-      <button id="recommend-btn" class="btn btn-big">메뉴 추천받기</button>
-      <p id="result-msg" class="empty"></p>
-      <div id="result-list" class="grid"></div>
+
+      <div id="fridge-results"></div>
     </section>
   </main>
 
-  <footer class="footer">오픈소스개발과 활용 · 팀 프로젝트</footer>
+  <footer class="footer">오픈소스개발과 활용 · 팀 프로젝트 예시 페이지</footer>
 
   <!-- 데이터 먼저, 그다음 기능 -->
   <script src="recipes.js"></script>
