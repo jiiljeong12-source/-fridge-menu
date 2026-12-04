@@ -51,6 +51,9 @@ const ingredientUl  = document.getElementById("ingredient-list");
 const resetBtn      = document.getElementById("reset-btn");
 const fridgeResults = document.getElementById("fridge-results");
 
+const modal         = document.getElementById("recipe-modal");
+const modalBody     = document.getElementById("modal-body");
+const modalClose    = document.getElementById("modal-close");
 
 
 // =====================================================
@@ -58,6 +61,10 @@ const fridgeResults = document.getElementById("fridge-results");
 // =====================================================
 function getCategory(key) {
   return categories.find((c) => c.key === key);
+}
+
+function findRecipe(name) {
+  return recipes.find((r) => r.name === name);
 }
 
 // 재료 이름 표시용: ["참치", "스팸"] → "참치 또는 스팸"
@@ -70,9 +77,10 @@ function menuCardHTML(recipe, extra = "") {
   const cat = getCategory(recipe.category);
   const optText = recipe.optional.length ? ` <em>+ 선택 ${recipe.optional.length}</em>` : "";
   return `
-    <article class="menu-card" data-name="${recipe.name}">
+    <article class="menu-card" tabindex="0" data-name="${recipe.name}">
       <div class="card-top">
         <span class="card-emoji">${cat.emoji}</span>
+        <span class="card-meta">${recipe.time}분 · ${recipe.level}</span>
       </div>
       <h3>${recipe.name}</h3>
       <p class="card-ing">${recipe.required.map(label).join(" · ")}${optText}</p>
@@ -106,6 +114,13 @@ function usedName(item) {
   if (myIngredients.includes(item)) return item;
   const subs = substitutes[item] || [];
   return subs.find((s) => myIngredients.includes(s)) || null;
+}
+
+// 내 재료 칩 글자: 대체 재료로 채웠으면 함께 표시
+function haveText(item) {
+  const used = usedName(item);
+  if (Array.isArray(item)) return `✓ ${used}`;
+  return used === item ? `✓ ${item}` : `✓ ${item} → ${used} 사용`;
 }
 
 // 레시피 하나를 내 재료와 비교
@@ -221,8 +236,90 @@ function updateFridge() {
 
 
 // =====================================================
-// 4. 이벤트 연결
+// 4. 레시피 팝업
+//    재료를 넣었으면 내 재료에 맞춘 버전으로 보여줌
 // =====================================================
+function openRecipe(recipe) {
+  const useFridge = myIngredients.length > 0;
+  const cat = getCategory(recipe.category);
+
+  // 재료 칩
+  const reqChips = recipe.required.map((item) => {
+    if (!useFridge) return `<span class="chip req">${label(item)}</span>`;
+    return hasIngredient(item)
+      ? `<span class="chip have">${haveText(item)}</span>`
+      : `<span class="chip need">✕ ${label(item)} 필요</span>`;
+  }).join("");
+
+  const missingOptional = recipe.optional.filter((item) => !hasIngredient(item));
+  const optChips = recipe.optional.map((item) => {
+    if (!useFridge) return `<span class="chip opt">${item}</span>`;
+    return hasIngredient(item)
+      ? `<span class="chip have">${haveText(item)}</span>`
+      : `<span class="chip skip">${item} 없음</span>`;
+  }).join("");
+
+  // 조리 순서
+  const stepsHTML = recipe.steps.map((step) => {
+    if (typeof step === "string") return `<li>${step}</li>`;
+
+    const have = hasIngredient(step.opt);
+    if (useFridge && !have) {
+      // 선택 재료가 없을 때: 대체 방법이 있으면 그걸로, 없으면 건너뛰기 표시
+      return step.alt
+        ? `<li><span class="step-tag alt">${step.opt} 없을 때</span>${step.alt}</li>`
+        : `<li class="skip"><span class="step-tag">${step.opt} 없으면 건너뛰기</span>${step.t}</li>`;
+    }
+    const altLine = !useFridge && step.alt ? `<span class="alt-line">${step.opt} 없으면 → ${step.alt}</span>` : "";
+    return `<li><span class="step-tag">${step.opt} 있으면</span>${step.t}${altLine}</li>`;
+  }).join("");
+
+  const note = useFridge && missingOptional.length
+    ? `<p class="version-note">${missingOptional.join(", ")} 없이 만드는 버전으로 보여 드려요.</p>`
+    : "";
+
+  modalBody.innerHTML = `
+    <div class="modal-head">
+      <div class="cat">${cat.emoji} ${cat.label}</div>
+      <h2 id="modal-title">${recipe.name}</h2>
+      <div class="meta">⏱ ${recipe.time}분 · 난이도 ${recipe.level}</div>
+    </div>
+    <div class="modal-content">
+      ${note}
+      <h3>필수 재료</h3>
+      <div class="chips">${reqChips}</div>
+      ${recipe.optional.length ? `<h3>선택 재료 <small>(있으면 더 맛있어요)</small></h3><div class="chips">${optChips}</div>` : ""}
+      ${recipe.seasoning.length ? `<p class="seasoning">기본 양념: ${recipe.seasoning.join(", ")}</p>` : ""}
+      <h3>만드는 법</h3>
+      <ol class="steps">${stepsHTML}</ol>
+    </div>`;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  modalClose.focus();
+}
+
+function closeRecipe() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+
+// =====================================================
+// 5. 이벤트 연결
+// =====================================================
+// 카드 클릭(또는 Enter) → 레시피 열기
+[fridgeResults].forEach((area) => {
+  area.addEventListener("click", (e) => {
+    const card = e.target.closest(".menu-card");
+    if (card) openRecipe(findRecipe(card.dataset.name));
+  });
+  area.addEventListener("keydown", (e) => {
+    const card = e.target.closest(".menu-card");
+    if (card && e.key === "Enter") openRecipe(findRecipe(card.dataset.name));
+  });
+});
+
 addBtn.addEventListener("click", addFromInput);
 input.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.isComposing) addFromInput(); // 한글 입력 중 Enter 중복 방지
@@ -241,10 +338,13 @@ resetBtn.addEventListener("click", () => {
   updateFridge();
 });
 
+modalClose.addEventListener("click", closeRecipe);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeRecipe(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeRecipe(); });
 
 
 // =====================================================
-// 5. 처음 화면 그리기
+// 6. 처음 화면 그리기
 // =====================================================
 menuCount.textContent = recipes.length;
 updateFridge();
