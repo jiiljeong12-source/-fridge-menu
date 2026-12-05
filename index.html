@@ -30,6 +30,16 @@
   </section>
 
   <main class="container">
+    <!-- 시간 · 난이도 필터 (둘러보기와 냉장고 화면에 함께 적용) -->
+    <div id="filter-bar" class="filter-bar">
+      <label class="chip-toggle"><input type="checkbox" id="quick-only"> ⏱ 15분 이내</label>
+      <label class="chip-toggle"><input type="checkbox" id="easy-only"> 🙂 쉬운 메뉴만</label>
+      <select id="sort-select" class="sort-select" aria-label="정렬">
+        <option value="default">기본 순서</option>
+        <option value="time">빨리 만드는 순</option>
+      </select>
+    </div>
+
     <!-- 3-A. 메뉴 둘러보기 -->
     <section id="browse-section">
       <div id="category-tabs" class="tabs"></div>
