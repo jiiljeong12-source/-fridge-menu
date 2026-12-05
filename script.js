@@ -38,6 +38,7 @@ const quickIngredients = ["밥", "계란", "김치", "파", "양파", "두부", 
 
 let currentMode = "browse";   // "browse"(둘러보기) 또는 "fridge"(냉장고)
 let currentCategory = "all";
+let filters = { quickOnly: false, easyOnly: false, sort: "default" }; // 시간·난이도 필터
 let myIngredients = [];
 
 // 넣어 둔 재료를 브라우저에 저장할 때 쓰는 이름 (새로고침해도 남도록)
@@ -60,6 +61,9 @@ const quickList     = document.getElementById("quick-list");
 const ingredientUl  = document.getElementById("ingredient-list");
 const resetBtn      = document.getElementById("reset-btn");
 const fridgeResults = document.getElementById("fridge-results");
+const quickOnlyBox  = document.getElementById("quick-only");
+const easyOnlyBox   = document.getElementById("easy-only");
+const sortSelect    = document.getElementById("sort-select");
 
 const modal         = document.getElementById("recipe-modal");
 const modalBody     = document.getElementById("modal-body");
@@ -83,6 +87,19 @@ function label(item) {
 }
 
 // 메뉴 카드 하나의 HTML 만들기 (extra: 카드 아래에 붙일 배지)
+// 시간·난이도 필터를 통과하는 메뉴인지
+function passFilter(recipe) {
+  if (filters.quickOnly && recipe.time > 15) return false;
+  if (filters.easyOnly && recipe.level !== "쉬움") return false;
+  return true;
+}
+
+// "빨리 만드는 순"을 골랐으면 시간순으로 정렬 (원래 배열은 그대로 두고 복사본 정렬)
+function sortByTime(list, getRecipe = (x) => x) {
+  if (filters.sort !== "time") return list;
+  return [...list].sort((a, b) => getRecipe(a).time - getRecipe(b).time);
+}
+
 function menuCardHTML(recipe, extra = "") {
   const cat = getCategory(recipe.category);
   const optText = recipe.optional.length ? ` <em>+ 선택 ${recipe.optional.length}</em>` : "";
@@ -116,19 +133,19 @@ function setMode(mode) {
 // =====================================================
 function renderTabs() {
   categoryTabs.innerHTML = categories.map((cat) => {
-    const count = cat.key === "all"
-      ? recipes.length
-      : recipes.filter((r) => r.category === cat.key).length;
+    const count = recipes.filter((r) =>
+      (cat.key === "all" || r.category === cat.key) && passFilter(r)).length;
     const active = cat.key === currentCategory ? "active" : "";
     return `<button class="tab ${active}" data-key="${cat.key}">${cat.emoji} ${cat.label}<span>${count}</span></button>`;
   }).join("");
 }
 
 function renderMenuGrid() {
-  const list = currentCategory === "all"
-    ? recipes
-    : recipes.filter((r) => r.category === currentCategory);
-  menuGrid.innerHTML = list.map((r) => menuCardHTML(r)).join("");
+  const list = sortByTime(recipes.filter((r) =>
+    (currentCategory === "all" || r.category === currentCategory) && passFilter(r)));
+  menuGrid.innerHTML = list.length
+    ? list.map((r) => menuCardHTML(r)).join("")
+    : `<div class="notice">조건에 맞는 메뉴가 없어요. 위의 필터를 풀어 보세요.</div>`;
 }
 
 
@@ -229,7 +246,7 @@ function renderFridgeResults() {
   const ready = [];  // 필수 재료가 다 있음
   const almost = []; // 필수 재료가 딱 1개 부족
 
-  recipes.forEach((recipe) => {
+  recipes.filter(passFilter).forEach((recipe) => {
     const result = analyze(recipe);
     const overlap = recipe.required.length - result.missingRequired.length + result.ownedOptional.length;
     if (result.missingRequired.length === 0) ready.push({ recipe, result });
@@ -240,6 +257,7 @@ function renderFridgeResults() {
   ready.sort((a, b) =>
     b.result.ownedOptional.length - a.result.ownedOptional.length || a.recipe.time - b.recipe.time);
   almost.sort((a, b) => a.recipe.time - b.recipe.time);
+  if (filters.sort === "time") ready.sort((a, b) => a.recipe.time - b.recipe.time);
 
   let html = "";
 
@@ -405,6 +423,19 @@ quickList.addEventListener("click", (e) => {
   if (myIngredients.includes(name)) removeIngredient(name);
   else { addIngredient(name); updateFridge(); }
 });
+
+// 필터가 바뀌면 둘러보기와 냉장고 결과를 다시 그림
+function applyFilters() {
+  filters = {
+    quickOnly: quickOnlyBox.checked,
+    easyOnly: easyOnlyBox.checked,
+    sort: sortSelect.value,
+  };
+  renderTabs();
+  renderMenuGrid();
+  renderFridgeResults();
+}
+[quickOnlyBox, easyOnlyBox, sortSelect].forEach((el) => el.addEventListener("change", applyFilters));
 
 resetBtn.addEventListener("click", () => {
   myIngredients = [];
