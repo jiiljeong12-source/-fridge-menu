@@ -40,6 +40,9 @@ let currentMode = "browse";   // "browse"(둘러보기) 또는 "fridge"(냉장�
 let currentCategory = "all";
 let myIngredients = [];
 
+// 넣어 둔 재료를 브라우저에 저장할 때 쓰는 이름 (새로고침해도 남도록)
+const STORAGE_KEY = "fridge-menu-ingredients";
+
 
 // =====================================================
 // 1. HTML 요소 가져오기
@@ -267,8 +270,28 @@ function renderFridgeResults() {
   fridgeResults.innerHTML = html;
 }
 
-// 재료가 바뀔 때마다 화면 전체 갱신
+// 내 재료를 브라우저(localStorage)에 저장 / 불러오기
+// 저장이 막힌 환경(시크릿 창 등)에서도 페이지가 멈추지 않도록 try로 감쌈
+function saveIngredients() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(myIngredients));
+  } catch (e) {
+    // 저장할 수 없으면 그냥 넘어감
+  }
+}
+
+function loadIngredients() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) saved.forEach((name) => typeof name === "string" && addIngredient(name));
+  } catch (e) {
+    myIngredients = [];
+  }
+}
+
+// 재료가 바뀔 때마다 화면 전체 갱신 + 저장
 function updateFridge() {
+  saveIngredients();
   renderMyIngredients();
   renderQuickButtons();
   renderFridgeResults();
@@ -397,6 +420,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeRecip
 // 8. 처음 화면 그리기
 // =====================================================
 menuCount.textContent = recipes.length;
+loadIngredients();   // 지난번에 넣어 둔 재료 불러오기
 renderTabs();
 renderMenuGrid();
 updateFridge();
