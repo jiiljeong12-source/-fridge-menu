@@ -275,7 +275,10 @@ function renderFridgeResults() {
           : `<span class="badge ok">바로 가능 · 기본 버전</span>`;
         return menuCardHTML(recipe, badge);
       }).join("")}</div>`
-    : `<div class="notice">아직 바로 만들 수 있는 메뉴가 없어요. 아래 '하나만 더 있으면'을 확인해 보세요.</div>`;
+    : almost.length
+      ? `<div class="notice">아직 바로 만들 수 있는 메뉴가 없어요. 아래 '하나만 더 있으면'을 확인해 보세요.</div>`
+      : `<div class="notice">이 재료만으로는 만들 수 있는 메뉴가 없어요. 밥 · 계란 · 김치 같은 주재료를 같이 넣어 보세요.${
+          filters.quickOnly || filters.easyOnly ? " 위의 시간 · 난이도 필터를 풀어 보는 것도 방법이에요." : ""}</div>`;
   html += `</div>`;
 
   if (almost.length) {
