@@ -40,18 +40,21 @@ CHANGELOG.md 버전별 변경 기록
 | v0.1 | 설계: 주제 · 메뉴 후보 · 데이터 형식 · HTML id 약속 (이슈 #1 ~ #5) |
 | v0.2 ~ v0.6 | 1차 완성: 재료 입력 → 일치율 순 추천 (Release v0.6) |
 | v0.7 ~ v1.0 | 2차 보완: 팀원 의견 반영, 메뉴 정리 · 재료 유연화 · 레시피 · 카테고리 화면 (Release v1.0) |
-| v1.1 | 3차 보완: 내 재료 기억 · 시간 · 난이도 필터 · 재료와 메뉴 추가 · README |
+| v1.1 | 3차 보완: 내 재료 기억 · 시간 · 난이도 필터 · 재료와 메뉴 추가 · README (Release v1.1) |
+| v1.2 | 4차 보완: 마요네즈 버튼 삭제, 추천이 없을 때 주재료 안내 문구 (Release v1.2) |
 
 자세한 변경은 [CHANGELOG.md](CHANGELOG.md)를 참고하세요.
 
-## 팀원
+## 팀원과 기여 내역
 
-| 이름 | GitHub | 맡은 작업 |
+| 이름 | GitHub | 주요 기여 |
 | --- | --- | --- |
-| 정지일 | [@jiiljeong12-source](https://github.com/jiiljeong12-source) | 저장소 관리, 1차 구현, 2차 메뉴 정리 · 재료 유연화 · 레시피 |
-| 정호찬 | [@jeonghochan355-cpu](https://github.com/jeonghochan355-cpu) | 메뉴 후보 기획, 카테고리 화면, 내 재료 기억 |
-| 김효준 | [@hyojun-0322](https://github.com/hyojun-0322) | 데이터 형식 설계, README |
-| 윤도현 | [@dbsehgus321-bit](https://github.com/dbsehgus321-bit) | HTML id 약속, 재료 · 메뉴 추가 |
-| 황윤수 | [@hwangyunsu0](https://github.com/hwangyunsu0) | 2차 CHANGELOG 정리, 시간 · 난이도 필터 |
+| 정지일 | [@jiiljeong12-source](https://github.com/jiiljeong12-source) | 저장소 생성 · 팀원 초대 · 라벨 · 마일스톤 · Release · GitHub Pages 관리, 설계 이슈(#1, #2), 1차 구현(#7 ~ #21), 2차 메뉴 정리(#37) · 재료 유연화(#38) · 레시피(#39) |
+| 정호찬 | [@jeonghochan355-cpu](https://github.com/jeonghochan355-cpu) | 메뉴 후보 40개 기획(#3), 카테고리 화면(#40, #47), 내 재료 기억(#48) |
+| 황윤수 | [@hwangyunsu0](https://github.com/hwangyunsu0) | 2차 CHANGELOG 정리(#41), 시간 · 난이도 필터(#50) |
+| 김효준 | [@hyojun-0322](https://github.com/hyojun-0322) | 메뉴 데이터 형식 설계(#4), README · CHANGELOG v1.1(#54), README 기여 내역(#58) |
+| 윤도현 | [@dbsehgus321-bit](https://github.com/dbsehgus321-bit) | HTML id 약속(#5), 재료 · 메뉴 추가(#52), 마요네즈 버튼 버그 수정(#56) |
 
-> 코드는 수업 안내에 따라 생성형 AI(Claude)를 활용해 작성하고, 팀원이 직접 확인한 뒤 이슈 · 커밋 · PR로 반영했습니다.
+팀원 모두 설계 이슈(#2 ~ #5)에 개선 의견 댓글을 남겼고, 그 의견을 2 ~ 4차 이슈로 만들어 반영했습니다.
+
+> 1차 구현(#7 ~ #21, PR #22 ~ #36)은 생성형 AI(Claude)가 저장소에 직접 반영했고 커밋에 `Co-Authored-By: Claude`로 표시되어 있습니다. 2 ~ 4차는 수업 안내에 따라 AI로 작성한 코드를 팀원이 직접 확인한 뒤 각자 이슈 · 커밋 · PR로 반영했습니다.
